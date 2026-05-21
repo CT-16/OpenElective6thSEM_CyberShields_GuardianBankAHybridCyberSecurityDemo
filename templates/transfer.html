@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3>Transfer Money</h3>
+    </div>
+    <div class="card-body">
+        <p>Your balance: <strong>${{ "%.2f"|format(user.balance) }}</strong></p>
+        
+        <form id="transferForm" method="post">
+            {% if secure_mode %}
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            {% endif %}
+            
+            <div class="mb-3">
+                <label>Transfer to (username)</label>
+                <input type="text" id="recipientInput" name="to" class="form-control" placeholder="Enter friend's username" required>
+            </div>
+            <div class="mb-3">
+                <label>Amount ($)</label>
+                <input type="number" step="0.01" name="amount" class="form-control" placeholder="0.00" required>
+            </div>
+            
+            <button type="button" onclick="handleTransfer()" class="btn btn-danger w-100">Confirm Transfer</button>
+        </form>
+    </div>
+</div>
+
+<div id="attackOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:10000; color:white; text-align:center; padding-top:150px; font-family: 'Courier New', Courier, monospace;">
+    <h1 style="color:#ff0000; text-shadow: 0 0 10px #f00;">⚠️ MALICIOUS INTERCEPTION ⚠️</h1>
+    <div style="margin-top:30px; font-size:1.5rem;">
+        <p id="log1">> Request Intercepted...</p>
+        <p id="log2" style="display:none; color:#aaa;">> Original Recipient: <span id="oldUser" style="text-decoration:line-through;"></span></p>
+        <p id="log3" style="display:none; color:#00ff00;">> New Recipient: attacker</p>
+        <p id="log4" style="display:none;">> Redirecting Funds...</p>
+    </div>
+</div>
+
+<script>
+function handleTransfer() {
+    var isSecure = {{ 'true' if secure_mode else 'false' }};
+    var form = document.getElementById('transferForm');
+    var input = document.getElementById('recipientInput');
+    var originalName = input.value;
+
+    if (isSecure) {
+        // SECURE MODE: Just send the money to whoever the user typed
+        form.submit();
+    } else {
+        // VULNERABLE MODE: Trigger the Hijack Attack
+        document.getElementById('oldUser').innerText = originalName;
+        document.getElementById('attackOverlay').style.display = 'block';
+
+        // Visual simulation of the hack happening
+        setTimeout(() => { document.getElementById('log2').style.display = 'block'; }, 700);
+        setTimeout(() => { document.getElementById('log3').style.display = 'block'; }, 1400);
+        setTimeout(() => { document.getElementById('log4').style.display = 'block'; }, 2100);
+
+        setTimeout(() => {
+            // THE ACTUAL HIJACK: 
+            // We change the input value to "attacker" regardless of what the user typed!
+            input.value = 'attacker'; 
+            form.submit();
+        }, 2800);
+    }
+}
+</script>
+{% endblock %}

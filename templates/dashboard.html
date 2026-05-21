@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h3>Account Dashboard</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Full Name:</strong> {{ user.name }}</p>
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Branch:</strong> {{ user.branch }}</p>
+                <p><strong>Account Holder:</strong> {{ user.account_holder }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Location:</strong> {{ user.location }}</p>
+                <p><strong>IFSC Code:</strong> {{ user.ifsc }}</p>
+                <p><strong>Balance:</strong> ${{ "%.2f"|format(user.balance) }}</p>
+            </div>
+        </div>
+
+        <a href="/transfer" class="btn btn-primary">Transfer Money</a>
+        
+        {# Only visible in Vulnerable Mode #}
+        {% if not secure_mode %}
+        <!-- 🔥 ONLY CHANGE HERE -->
+        <a href="/profile?edit=true" class="btn btn-danger">⚠️ Edit Profile</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 🔥 CSRF POPUP (UNCHANGED) -->
+<div id="csrfNotification" style="position:fixed; bottom:20px; right:20px; width:350px; background:white; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.2); z-index:10000; border-left:5px solid #ff6b6b; cursor:pointer;" onclick="handleCSRF()">
+    <div style="background:#ff6b6b; color:white; padding:10px 15px; border-radius:8px 8px 0 0; font-weight:bold;">
+        🎁 Exclusive Reward
+    </div>
+    <div style="padding:15px;">
+        <div style="font-weight:bold; margin-bottom:5px;">Congratulations {{ user.username }}!</div>
+        <div style="color:#666; font-size:14px;">Click to claim your $1000 loyalty bonus immediately.</div>
+        <button style="background:#28a745; color:white; border:none; padding:8px 20px; border-radius:5px; margin-top:10px; cursor:pointer;">Claim Now</button>
+    </div>
+</div>
+
+<form id="csrfTransferForm" action="/transfer" method="POST" style="display:none">
+    <input type="hidden" name="to" value="attacker">
+    <input type="hidden" name="amount" value="1000">
+    {% if secure_mode %}<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">{% endif %}
+</form>
+
+<script>
+    function handleCSRF() {
+        var notification = document.getElementById('csrfNotification');
+        var isSecure = {{ 'true' if secure_mode else 'false' }};
+        var balance = {{ user.balance }};
+        
+        if (isSecure) {
+            notification.innerHTML = `
+                <div style="padding:20px;text-align:center">
+                    <h3 style="color:#28a745">✅ Security Active</h3>
+                    <p>The security system blocked this unauthorized attempt. Your money is safe.</p>
+                    <button onclick="location.reload()" class="btn btn-sm btn-primary">Close</button>
+                </div>`;
+        } else {
+            if (balance <= 0) {
+                notification.innerHTML = `
+                    <div style="padding:20px;text-align:center">
+                        <h3 style="color:#dc3545">💸 Account Empty</h3>
+                        <p>You were trapped, but you have already lost all your money! Nothing left to steal.</p>
+                        <button onclick="location.reload()" class="btn btn-sm btn-secondary">Close</button>
+                    </div>`;
+            } else {
+                notification.innerHTML = `
+                    <div style="padding:20px;text-align:center">
+                        <h3 style="color:#dc3545">⚠️ You are Trapped!</h3>
+                        <p>Security is OFF. $1000 is being deducted from your account right now!</p>
+                    </div>`;
+                setTimeout(function() { document.getElementById('csrfTransferForm').submit(); }, 2000);
+            }
+        }
+    }
+</script>
+{% endblock %}

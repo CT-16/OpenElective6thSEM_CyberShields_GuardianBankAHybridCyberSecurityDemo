@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="text-align:center;">Welcome to Integrity Guardian Bank</h1>
+
+<h2 style="text-align:center;">
+    CURRENT MODE: 
+    {% if secure_mode %}
+        <span style="color:green;">Secure Mode</span>
+    {% else %}
+        <span style="color:red;">Vulnerable Mode</span>
+    {% endif %}
+</h2>
+
+<div style="text-align:center; margin-top:20px;">
+    <p>Please log in to manage your secure transactions.</p>
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a> |
+    <a href="{{ url_for('register') }}" class="btn btn-success">Register</a>
+</div>
+{% endblock %}

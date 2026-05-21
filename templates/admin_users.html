@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3>🔴 SQL Injection Attack – Attacker's View</h3>
+        <p class="mb-0">The attacker has successfully extracted ALL user data from the database</p>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning">
+            <strong>💀 Attacker's Gain:</strong>
+            <ul>
+                <li>All usernames and passwords (stored in plaintext!)</li>
+                <li>Complete personal information of every bank customer</li>
+                <li>Account balances, branch details, IFSC codes</li>
+                <li>Attacker can now log in as any user using stolen credentials</li>
+            </ul>
+        </div>
+        
+        <h4>Extracted Data:</h4>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th><th>Username</th><th>Password</th><th>Name</th>
+                    <th>Branch</th><th>Account Holder</th><th>Location</th><th>IFSC</th><th>Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td><strong>{{ user.username }}</strong></td>
+                    <td class="text-danger"><code>{{ user.password }}</code></td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.branch }}</td>
+                    <td>{{ user.account_holder }}</td>
+                    <td>{{ user.location }}</td>
+                    <td>{{ user.ifsc }}</td>
+                    <td>${{ "%.2f"|format(user.balance) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="alert alert-info mt-3">
+            <strong>How the attack worked:</strong><br>
+            <code>Username: ' UNION SELECT id, username, password, name, branch, account_holder, location, ifsc, balance FROM users -- </code>
+        </div>
+    </div>
+</div>
+{% endblock %}

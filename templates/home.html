@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold">Integrity Guardian Global Bank</h1>
+        <p class="fs-4">Providing secure financial solutions with state-of-the-art integrity monitoring.</p>
+        <hr class="my-4">
+        <div class="row text-start mt-5">
+            <div class="col-md-4">
+                <h5>Safe Transfers</h5>
+                <p>Transfer funds globally with our encrypted 256-bit secure gateway.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Personal Banking</h5>
+                <p>Manage your savings and checking accounts with real-time balance tracking.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>24/7 Security</h5>
+                <p>Our "Secure Mode" ensures your data is protected from CSRF and SQLi attacks.</p>
+            </div>
+        </div>
+        <a href="/login" class="btn btn-dark btn-lg mt-4">Access Your Account</a>
+    </div>
+</div>
+{% endblock %}

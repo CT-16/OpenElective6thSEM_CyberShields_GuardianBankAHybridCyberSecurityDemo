@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card text-center">
+    <div class="card-body">
+        <h3>Security Mode Changed</h3>
+        <p>Current mode: 
+            <strong>
+                {% if secure_mode %}
+                    Secure Mode is Turned On
+                {% else %}
+                    Vulnerable Mode is Turned On
+                {% endif %}
+            </strong>
+        </p>
+        <a href="/" class="btn btn-primary">Go to Home</a>
+    </div>
+</div>
+
+<script>
+    {% if secure_mode %}
+        alert("Secure Mode is Turned On");
+    {% else %}
+        alert("Vulnerable Mode is Turned On");
+    {% endif %}
+</script>
+{% endblock %}

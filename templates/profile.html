@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-secondary text-white">
+        <h3>User Profile Details</h3>
+    </div>
+
+    <div class="card-body">
+
+        <!-- 🔥 ONLY ADD FORM WRAPPER -->
+        <form method="POST">
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Full Name</label>
+
+                    {% if edit_mode %}
+                    <input type="text" name="name" value="{{ user.name }}" class="form-control">
+                    {% else %}
+                    <div class="form-control bg-light">{{ user.name|safe }}</div>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Branch</label>
+
+                    {% if edit_mode %}
+                    <input type="text" name="branch" value="{{ user.branch }}" class="form-control">
+                    {% else %}
+                    <div class="form-control bg-light">{{ user.branch }}</div>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Account Holder</label>
+
+                    {% if edit_mode %}
+                    <input type="text" name="account_holder" value="{{ user.account_holder }}" class="form-control">
+                    {% else %}
+                    <div class="form-control bg-light">{{ user.account_holder }}</div>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">Location</label>
+
+                    {% if edit_mode %}
+                    <input type="text" name="location" value="{{ user.location }}" class="form-control">
+                    {% else %}
+                    <div class="form-control bg-light">{{ user.location }}</div>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="text-muted">IFSC Code</label>
+
+                    {% if edit_mode %}
+                    <input type="text" name="ifsc" value="{{ user.ifsc }}" class="form-control">
+                    {% else %}
+                    <div class="form-control bg-light">{{ user.ifsc }}</div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- 🔥 ONLY SHOW SAVE BUTTON IN EDIT MODE -->
+            {% if edit_mode %}
+            <button type="submit" class="btn btn-success mt-3">Save Changes</button>
+            {% endif %}
+        </form>
+
+        <a href="/dashboard" class="btn btn-primary mt-3">Back to Dashboard</a>
+
+    </div>
+</div>
+{% endblock %}
